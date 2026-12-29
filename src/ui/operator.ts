@@ -14,8 +14,8 @@ type Status = { labs: Record<string, LabStatus> };
 const LAB_IDS = ['vm1', 'vm2'] as const;
 type LabId = typeof LAB_IDS[number];
 const LAB_DEFAULTS: Record<LabId, { name: string; mode: string; port: number; host: string; sshPort: string; user: string }> = {
-  vm1: { name: 'gatra-deception-vm1', mode: 'baseline', port: 18092, host: '117.54.6.226', sshPort: '6522', user: 'tantular' },
-  vm2: { name: 'gatra-deception-vm2', mode: 'defended', port: 18093, host: '103.188.254.10', sshPort: '6522', user: 'tantular' },
+  vm1: { name: 'gatra-deception-vm1', mode: 'baseline', port: 18092, host: '', sshPort: '22', user: '' },
+  vm2: { name: 'gatra-deception-vm2', mode: 'defended', port: 18093, host: '', sshPort: '22', user: '' },
 };
 
 const escPath = (p: string) => p.replace(/^.*?\/deception-lab\//, '');
@@ -184,7 +184,7 @@ export function initOperator(root: HTMLElement): void {
     for (const el of root.querySelectorAll<HTMLElement>('.op-gcp-only')) el.style.display = ssh ? 'none' : 'contents';
     for (const el of root.querySelectorAll<HTMLElement>('.op-ssh-only')) el.style.display = ssh ? 'contents' : 'none';
     targetHelp.textContent = ssh
-      ? 'Uses your own VMs. First open a shared login per VM in a Mac Terminal (asks the password once): ssh -M -S ~/.ssh/cm-vm1 -o ControlPersist=12h -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -fN -p 6522 tantular@117.54.6.226 — and the same with cm-vm2 for VM2. The dashboard never sees a password and never creates or deletes a VM.'
+      ? 'Uses your own VMs. First open a shared login per VM in a Mac Terminal (SSH keys recommended): ssh -M -S ~/.ssh/cm-vm1 -o ControlPersist=12h -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -fN -p PORT USER@HOST — and the same with cm-vm2 for VM2. The dashboard never sees a password and never creates or deletes a VM.'
       : 'Creates temporary e2-small VMs in the GCP project, and deletes them on teardown. Cloud charges apply while they run.';
     buildBoth.textContent = ssh ? 'Connect & start both stacks' : 'Build both VMs';
     for (const id of LAB_IDS) {

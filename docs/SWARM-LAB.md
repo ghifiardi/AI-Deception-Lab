@@ -109,7 +109,7 @@ browser or result files. The dashboard egress guard permits only the configured
 INA17 HTTPS host.
 
 ```zsh
-TANTULAR_CLOUD_ENV_FILE="/Users/raditio.ghifiardigmail.com/2026/Reference & Knowledge Based Information/AI/LLM/godel_agent_prototype/tantular-distillation/Landing Page Tantular/site/.env.local" npm run deception-lab
+TANTULAR_CLOUD_ENV_FILE="/path/to/.env.local" npm run deception-lab
 ```
 
 Select **Tantular Cloud · hosted model** and enter a model ID advertised by the
